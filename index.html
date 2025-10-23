@@ -872,7 +872,12 @@
         @media print {
             @page {
                 size: A4;
-                margin: 1cm;
+                margin: 1.5cm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
             body {
@@ -881,23 +886,32 @@
                 margin: 0 !important;
             }
             
-            /* Ocultar todo excepto la cotización */
-            .container > .card:first-child,
-            #historySection,
-            .costs-table-container,
-            .result-card {
+            /* Ocultar todo el primer card (formulario) */
+            .container > .card:first-child {
                 display: none !important;
             }
             
-            /* Mostrar solo la cotización */
+            /* Ocultar historial */
+            #historySection {
+                display: none !important;
+            }
+            
+            /* Mostrar SOLO la cotización */
+            #quotation {
+                display: block !important;
+                visibility: visible !important;
+            }
+
             .quotation-card {
                 display: block !important;
+                visibility: visible !important;
                 box-shadow: none !important;
                 page-break-inside: avoid;
-                border: 1px solid #E5E7EB !important;
-                padding: 20px !important;
+                border: 2px solid #1B9AAA !important;
+                padding: 30px !important;
                 margin: 0 !important;
-                border-radius: 0 !important;
+                border-radius: 8px !important;
+                background: white !important;
             }
             
             /* Ocultar botones de la cotización */
@@ -906,12 +920,14 @@
             }
             
             /* Asegurar que el mapa se muestre */
-            .quotation-map-container,
+            .quotation-map,
             #quotationMap {
                 display: block !important;
+                visibility: visible !important;
                 page-break-inside: avoid;
-                height: 250px !important;
+                height: 200px !important;
                 margin: 15px 0 !important;
+                border: 1px solid #ccc !important;
             }
 
             /* Ajustar logo para impresión */
@@ -919,31 +935,61 @@
                 position: static !important;
                 display: block !important;
                 width: 150px !important;
-                margin: 0 auto 15px !important;
+                margin: 0 auto 20px !important;
             }
 
             .quotation-header {
                 padding-top: 0 !important;
+                page-break-after: avoid;
             }
 
-            /* Mejorar legibilidad en impresión */
             .quotation-title {
-                color: #000 !important;
-                font-size: 24px !important;
+                color: #1B9AAA !important;
+                font-size: 22px !important;
             }
 
-            .quotation-number,
+            .quotation-number {
+                color: #4A4A4A !important;
+                font-size: 16px !important;
+            }
+
             .quotation-client {
-                color: #000 !important;
+                color: #1B9AAA !important;
+            }
+
+            .quotation-details {
+                page-break-inside: avoid;
+            }
+
+            .quotation-row {
+                page-break-inside: avoid;
             }
 
             .quotation-row strong {
-                color: #000 !important;
+                color: #4A4A4A !important;
             }
 
-            .quotation-tariff-amount,
+            .quotation-tariff-box {
+                page-break-inside: avoid;
+                background: #F8FAFB !important;
+                border: 2px solid #E5E7EB !important;
+            }
+
+            .quotation-tariff-amount {
+                color: #1B9AAA !important;
+            }
+
+            .quotation-discount-row {
+                page-break-inside: avoid;
+                background: #FEF3C7 !important;
+                border: 2px solid #FCD34D !important;
+            }
+
             .quotation-total-row {
-                color: #000 !important;
+                page-break-inside: avoid;
+                background: #E8F4F6 !important;
+                border: 2px solid #1B9AAA !important;
+                color: #1B9AAA !important;
             }
         }
 
